@@ -316,13 +316,22 @@ public class PlayerPc : MonoBehaviour
     }
 
     // ── Scene Loading with Lobby ───────────────────────────────────────
-    void LoadSceneWithLobby(string sceneName, string lobby)
+    void LoadSceneWithLobby(string sceneName, string lobby, int maxPlayers = 10)
     {
         Debug.Log($"[PlayerPc] Loading scene {sceneName} and joining lobby {lobby}");
 
-        int maxPlayers = 8;
         SceneManager.LoadScene(sceneName);
         PhotonVRManager.JoinRandomRoom(lobby, maxPlayers);
+    }
+
+    void DodgeballScene()
+    {
+        LoadSceneWithLobby("Games/DodgeballArena", "DodgeballLobby", 8);
+    }
+
+    void InfectionScene()
+    {
+        LoadSceneWithLobby("Games/infection", "infectionLobby", 10);
     }
 
     // ── Finger Collider Setup ─────────────────────────────────────────
@@ -451,21 +460,15 @@ public class PlayerPc : MonoBehaviour
                             }
                             else if (currentTab == 4) // Games tab
                             {
-                                // Handle game selection with number keys
                                 if (i == 0) // Number 1 = Dodgeball
                                 {
-                                    Debug.Log("[PlayerPc] Loading Dodgeball scene and joining lobby");
-                                    LoadSceneWithLobby("Games/DodgeballArena", "DodgeballLobby");
-                                
+                                    DodgeballScene();
                                 }
-
-                                if (i == 1) // Number 2 = Infection
+                                else if (i == 1) // Number 2 = Infection
                                 {
-                                    Debug.Log("[PlayerPc] Loading Infection scene and joining lobby");
-                                    LoadSceneWithLobby("Games/infection", "infectionLobby");
-                                
+                                    InfectionScene();
                                 }
-                                // Add more games here for keys 2-5 if needed
+                                // Add more games here for keys 3-5 if needed
                             }
                             else
                             {
